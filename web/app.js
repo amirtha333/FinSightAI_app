@@ -59,3 +59,22 @@ function signOut(){
   $('pageTitle').textContent='Dashboard';
   toast('Signed out successfully');
 }
+
+function detectLocation(){
+  if(!navigator.geolocation){toast('Location services are not supported');return}
+  toast('Getting your current location…');
+  navigator.geolocation.getCurrentPosition(async pos=>{
+    const {latitude,longitude}=pos.coords;
+    $('txLocation').value=`${latitude.toFixed(5)}, ${longitude.toFixed(5)}`;
+    try{
+      const response=await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${latitude}&lon=${longitude}`);
+      const place=await response.json();
+      if(place?.display_name){
+        const short=place.address?.city||place.address?.town||place.address?.village||place.address?.state||place.display_name;
+        $('txLocation').value=short;
+      }
+    }catch(e){}
+    toast('Current location detected');
+  },()=>toast('Location permission was denied'),{enableHighAccuracy:true,timeout:10000,maximumAge:60000});
+}
+document.addEventListener('click',e=>{if(e.target?.id==='useLocation')detectLocation()});

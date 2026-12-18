@@ -4,3 +4,7 @@ build/
 *.db
 __pycache__/
 *.pyc
+mobile/android/.kotlin/
+mobile/build/
+mobile/.dart_tool/
+test-results.xml
