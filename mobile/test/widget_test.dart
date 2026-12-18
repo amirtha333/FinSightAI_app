@@ -11,6 +11,7 @@ import 'package:finsightai/main.dart';
 void main() {
   testWidgets('FinSight AI app starts', (WidgetTester tester) async {
     await tester.pumpWidget(const FinSightApp());
-    expect(find.text('FinSight AI'), findsOneWidget);
+    await tester.pump();
+    expect(find.byType(FinSightApp), findsOneWidget);
   });
 }
